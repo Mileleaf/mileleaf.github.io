@@ -144,9 +144,9 @@ Current deployment: `https://ecomove-ai.ecomove-ai.workers.dev` (Supabase projec
 
 ### Option C — GitHub Pages (current live deployment)
 
-**Current deployment:** repository `MileleafAI/ecomoveai.github.io`, owned by the free GitHub organization **MileleafAI**, served at **https://ecomoveai.github.io/**. A repository named `<owner>.github.io` is served from the domain root; any other repository name is served under `/<repo-name>/`. The owner's name is always part of a GitHub Pages address, which is why an organization is used instead of a personal account.
+**Current deployment:** repository `Mileleaf/mileleaf.github.io`, owned by the free GitHub organization **Mileleaf**, served at **https://mileleaf.github.io/** (previously `EcoMoveAI/ecomoveai.github.io`; GitHub does not redirect the old Pages address). A repository named `<owner>.github.io` is served from the domain root; any other repository name is served under `/<repo-name>/`. The owner's name is always part of a GitHub Pages address, which is why an organization is used instead of a personal account.
 
-For a sub-path repository, the workflow sets `EXPO_PUBLIC_BASE_URL=/<repo-name>`; for `*.github.io` repositories it leaves the variable empty. `app.config.js` passes it to Expo Router as `experiments.baseUrl`; the app uses `BASE_PATH` (`src/config.ts`) for the service worker, sql.js, icons and the auth redirect; and `build-web.mjs` rewrites the links in `index.html` and the manifest's `id`/`start_url`/`scope`/icons. Cloudflare and local builds leave the variable unset and serve from the domain root.
+For a sub-path repository, the workflow sets `EXPO_PUBLIC_BASE_URL=/<repo-name>`; for the `<owner>.github.io` repository it leaves the variable empty. `app.config.js` passes it to Expo Router as `experiments.baseUrl`; the app uses `BASE_PATH` (`src/config.ts`) for the service worker, sql.js, icons and the auth redirect; and `build-web.mjs` rewrites the links in `index.html` and the manifest's `id`/`start_url`/`scope`/icons. Cloudflare and local builds leave the variable unset and serve from the domain root.
 
 To test locally under the sub-path, set `EXPO_PUBLIC_BASE_URL=/ecomove` in the terminal, then run `node scripts/build-web.mjs --target=github-pages`, `npm run preview:web` (served at `http://localhost:4173/ecomove/`) and `npm run test:pwa`.
 

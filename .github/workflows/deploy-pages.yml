@@ -31,11 +31,13 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npx jest --ci
-      # A repository named "<owner>.github.io" is served at the domain root (https://ecomoveai.github.io/);
-      # any other repository is served under /<repo-name>/.
+      # Only a repository named exactly "<owner>.github.io" is served at the domain root
+      # (https://<owner>.github.io/); any other repository is served under /<repo-name>/.
       - name: Base path
         run: |
-          if [[ "${{ github.event.repository.name }}" == *.github.io ]]; then
+          repo="${{ github.event.repository.name }}"
+          owner="${{ github.repository_owner }}"
+          if [[ "${repo,,}" == "${owner,,}.github.io" ]]; then
             echo "EXPO_PUBLIC_BASE_URL=" >> "$GITHUB_ENV"
           else
             echo "EXPO_PUBLIC_BASE_URL=/${{ github.event.repository.name }}" >> "$GITHUB_ENV"
