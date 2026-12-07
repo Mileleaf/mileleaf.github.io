@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "EcoMove AI",
+    "name": "Mileleaf",
     "slug": "ecomove-ai",
     "version": "0.2.0",
     "orientation": "portrait",
@@ -42,10 +42,10 @@
       "output": "single",
       "bundler": "metro",
       "favicon": "./public/icons/favicon-48.png",
-      "name": "EcoMove AI",
-      "shortName": "EcoMove",
-      "themeColor": "#1F7A4D",
-      "backgroundColor": "#F5F7F4",
+      "name": "Mileleaf",
+      "shortName": "Mileleaf",
+      "themeColor": "#0E3B26",
+      "backgroundColor": "#F3F6EE",
       "lang": "en"
     },
     "plugins": [
@@ -53,19 +53,19 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#F5F7F4",
+          "backgroundColor": "#F3F6EE",
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 76,
           "dark": {
-            "backgroundColor": "#0F1512"
+            "backgroundColor": "#0B1F14"
           }
         }
       ],
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "EcoMove AI uses your location while the app is open to detect trips you take, estimate their distance and calculate their carbon footprint. Trip detection runs on your device.",
-          "locationAlwaysAndWhenInUsePermission": "If you turn on automatic trip detection, EcoMove AI uses your location in the background to notice when a journey starts and ends, so trips are recorded even when the app is closed. You can pause or stop this at any time in the app.",
+          "locationWhenInUsePermission": "Mileleaf uses your location while the app is open to detect trips you take, estimate their distance and calculate their carbon footprint. Trip detection runs on your device.",
+          "locationAlwaysAndWhenInUsePermission": "If you turn on automatic trip detection, Mileleaf uses your location in the background to notice when a journey starts and ends, so trips are recorded even when the app is closed. You can pause or stop this at any time in the app.",
           "isIosBackgroundLocationEnabled": true,
           "isAndroidBackgroundLocationEnabled": true,
           "isAndroidForegroundServiceEnabled": true

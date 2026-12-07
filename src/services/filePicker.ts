@@ -2,5 +2,5 @@
 export const fileImportSupported = false;
 
 export async function pickTextFile(): Promise<string | null> {
-  throw new Error('Importing a file is available on the EcoMove website.');
+  throw new Error('Importing a file is available on the Mileleaf website.');
 }

@@ -1,5 +1,5 @@
 /**
- * Validation for importing an EcoMove JSON export (`ecomove-export-v1`). This is the migration path for
+ * Validation for importing a Mileleaf JSON export (`ecomove-export-v1`). This is the migration path for
  * trips recorded in the mobile app's on-device mode: export JSON on the phone, import it on the website.
  * Each trip keeps its original calculation snapshot (factor, version, boundary), so imported history is
  * reproduced exactly rather than recalculated. Pure: no platform APIs.
@@ -69,7 +69,7 @@ export function parseImport(text: string): ParsedImport {
     throw new Error('This is not a valid JSON file.');
   }
   const d = doc as { format?: unknown; trips?: unknown; goals?: unknown };
-  if (!d || typeof d !== 'object' || d.format !== EXPORT_FORMAT) throw new Error(`Not an EcoMove export (expected format "${EXPORT_FORMAT}"). Use "Export as JSON" in the EcoMove app.`);
+  if (!d || typeof d !== 'object' || d.format !== EXPORT_FORMAT) throw new Error(`Not a Mileleaf export (expected format "${EXPORT_FORMAT}"). Use "Export as JSON" in the Mileleaf app; files exported under the earlier name EcoMove work too.`);
   const out: ParsedImport = { trips: [], goals: [], problems: [], skipped: 0 };
   const note = (why: string) => {
     out.skipped += 1;

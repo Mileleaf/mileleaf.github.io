@@ -1,4 +1,4 @@
-# Deploying the EcoMove PWA (Cloudflare Pages + Supabase + Gemini)
+# Deploying the Mileleaf PWA (Cloudflare Pages + Supabase + Gemini)
 
 Three separate deployments, each done on its own. **Deploying the website does not deploy the Edge Functions or apply database migrations.**
 
@@ -144,7 +144,7 @@ Current deployment: `https://ecomove-ai.ecomove-ai.workers.dev` (Supabase projec
 
 ### Option C — GitHub Pages (current live deployment)
 
-**Current deployment:** repository `EcoMoveAI/ecomoveai.github.io`, owned by the free GitHub organization **EcoMoveAI**, served at **https://ecomoveai.github.io/**. A repository named `<owner>.github.io` is served from the domain root; any other repository name is served under `/<repo-name>/`. The owner's name is always part of a GitHub Pages address, which is why an organization is used instead of a personal account.
+**Current deployment:** repository `MileleafAI/ecomoveai.github.io`, owned by the free GitHub organization **MileleafAI**, served at **https://ecomoveai.github.io/**. A repository named `<owner>.github.io` is served from the domain root; any other repository name is served under `/<repo-name>/`. The owner's name is always part of a GitHub Pages address, which is why an organization is used instead of a personal account.
 
 For a sub-path repository, the workflow sets `EXPO_PUBLIC_BASE_URL=/<repo-name>`; for `*.github.io` repositories it leaves the variable empty. `app.config.js` passes it to Expo Router as `experiments.baseUrl`; the app uses `BASE_PATH` (`src/config.ts`) for the service worker, sql.js, icons and the auth redirect; and `build-web.mjs` rewrites the links in `index.html` and the manifest's `id`/`start_url`/`scope`/icons. Cloudflare and local builds leave the variable unset and serve from the domain root.
 
@@ -197,7 +197,7 @@ To test locally under the sub-path, set `EXPO_PUBLIC_BASE_URL=/ecomove` in the t
 
 ## 6. Free-tier notes
 
-| Service | Free tier (check the provider's current terms) | Effect on EcoMove |
+| Service | Free tier (check the provider's current terms) | Effect on Mileleaf |
 |---|---|---|
 | Cloudflare Pages | Static hosting with generous bandwidth; limited builds per month | No effect for a small group |
 | Supabase | Small database and Edge Function quotas. **Free projects pause after about a week of inactivity**; the built-in email sender is heavily rate-limited | A paused project makes sign-in, sync and the assistant unavailable until you resume it in the dashboard. Without an account, everything keeps working in the browser |

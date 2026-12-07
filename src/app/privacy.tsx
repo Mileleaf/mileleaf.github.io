@@ -58,7 +58,7 @@ export default function PrivacyScreen() {
         <T variant="small">• Place names you type: shown in your trip list and, if you use the assistant, included as trip labels in its answers. They are not sent to any mapping service.</T>
         <T variant="small">• Preferences and goals: to personalise reports and suggestions.</T>
         <T variant="small">• Account email (only with an account): for sign-in.</T>
-        <T variant="small">• AI assistant: stored server-side are only run metadata (time, tools used, duration, token counts) for rate limiting and reliability. Questions and answers are not stored by EcoMove.</T>
+        <T variant="small">• AI assistant: stored server-side are only run metadata (time, tools used, duration, token counts) for rate limiting and reliability. Questions and answers are not stored by Mileleaf.</T>
       </Card>
 
       <Card>
@@ -70,7 +70,7 @@ export default function PrivacyScreen() {
             <T variant="small">• The offline cache (service worker) stores only the app's own code, fonts and images — never your trips, your session or AI answers.</T>
           </>
         ) : (
-          <T variant="small">• On this phone in the app's private database; with an account also on the EcoMove backend.</T>
+          <T variant="small">• On this phone in the app's private database; with an account also on the Mileleaf backend.</T>
         )}
       </Card>
 

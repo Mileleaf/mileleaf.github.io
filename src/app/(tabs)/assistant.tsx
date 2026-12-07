@@ -74,7 +74,7 @@ export default function AssistantScreen() {
           title="The AI assistant needs an account"
           body={
             isCloudConfigured
-              ? 'The assistant runs on the EcoMove server so the AI provider key never reaches your device. Sign in to use it.'
+              ? 'The assistant runs on the Mileleaf server so the AI provider key never reaches your device. Sign in to use it.'
               : 'This build has no backend configured, so the AI assistant is unavailable. Everything else works on your device.'
           }
           action={isCloudConfigured ? <Button title="Sign in" variant="ghost" onPress={() => router.push('/auth')} /> : undefined}
@@ -132,7 +132,7 @@ export default function AssistantScreen() {
               <Banner tone="info" icon="cloud-offline" title="You're offline" body={`The assistant needs an internet connection. ${FALLBACK_HINT}`} />
             ) : null}
             <T variant="small" muted>
-              Answers are built from tools that read your synced trips and EcoMove's calculation engine. The AI explains results; it does not calculate emissions itself. It can still make mistakes — check important numbers in Insights and Methodology.
+              Answers are built from tools that read your synced trips and Mileleaf's calculation engine. The AI explains results; it does not calculate emissions itself. It can still make mistakes — check important numbers in Insights and Methodology.
             </T>
             {messages.length === 0 ? (
               <View style={{ gap: spacing.sm }}>

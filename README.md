@@ -1,6 +1,6 @@
-# EcoMove AI — personal mobility carbon tracker (PWA)
+# Mileleaf — personal mobility carbon tracker (PWA)
 
-EcoMove AI helps you understand, monitor and reduce the carbon emissions of your everyday travel. It estimates each trip's footprint with a **transparent, reproducible methodology**, compares reporting periods correctly, and offers a **tool-using AI assistant** whose answers come from your own data.
+Mileleaf helps you understand, monitor and reduce the carbon emissions of your everyday travel. It estimates each trip's footprint with a **transparent, reproducible methodology**, compares reporting periods correctly, and offers a **tool-using AI assistant** whose answers come from your own data.
 
 It runs as a **responsive, installable Progressive Web App** in desktop, tablet and mobile browsers. The same codebase still builds the Android/iOS app, which adds automatic GPS trip detection.
 
@@ -131,7 +131,7 @@ Functionally complete and tested as a PWA, but **not production-ready**. It stil
 | Assistant: "not configured (GEMINI_API_KEY)" | Set the secret and redeploy `mobility-assistant` |
 | Assistant: "usage quota is used up" | Gemini free-tier limit reached; wait, or set `GEMINI_FALLBACK_MODELS` |
 | Assistant: network/CORS error in the browser console | Add the site's origin to `ALLOWED_ORIGINS` and run `supabase secrets set` again |
-| Old version still shown after deploying | Accept "A new version is available", or close all EcoMove tabs and reopen |
+| Old version still shown after deploying | Accept "A new version is available", or close all Mileleaf tabs and reopen |
 | Data disappeared (no account) | Browser site data was cleared. Without an account, data lives only in that browser; use an account or export regularly |
 | Sync shows changes waiting | Check your connection; changes are kept and retried automatically, or use Profile → Sync now |
 | Wrong day for late-night trips | Check Profile → Preferences → time zone |

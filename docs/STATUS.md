@@ -1,4 +1,4 @@
-# EcoMove AI — Implementation status, missing integrations and known limitations
+# Mileleaf — Implementation status, missing integrations and known limitations
 
 *Status as of 2026-10-11 (v0.2.0, PWA migration). "Done" means implemented **and** covered by passing automated tests or the headless-browser PWA check, unless noted. No deployment to real Supabase, Gemini or Cloudflare accounts has been made from this environment.*
 
@@ -62,7 +62,7 @@
 1. The website does not detect trips automatically; manual entry is the primary workflow (native app retains detection).
 2. Without an account, data lives only in that browser profile; clearing site data deletes it. Browsers may evict storage under pressure (the app requests persistent storage; this is best-effort).
 3. Two browser tabs editing at the same moment can overwrite each other's last write (each tab reloads after the other saves; one tab at a time is recommended).
-4. Browser reminders appear only when EcoMove is opened after they are due.
+4. Browser reminders appear only when Mileleaf is opened after they are due.
 5. Road-mode factors are UK proxies; the Taiwan-first set mixes accounting boundaries (disclosed in the app).
 6. Gemini free-tier quotas and data-use terms apply; model names change — the default may need updating.
 7. The AI conversation is not persisted (by design).

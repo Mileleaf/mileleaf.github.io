@@ -18,7 +18,7 @@ export default function PrivacyConsent() {
     <Screen edges={['top', 'bottom']}>
       <T variant="h2">Your data, your choice</T>
       <Card>
-        <T variant="body" style={{ fontWeight: '700' }}>What EcoMove stores</T>
+        <T variant="body" style={{ fontWeight: '700' }}>What Mileleaf stores</T>
         <T variant="small">• Trips: times, distance, transport mode, estimated CO₂e and the emission factor used.</T>
         {isWeb ? (
           <T variant="small">• Start/end points only as place names you type (optional).</T>
@@ -33,7 +33,7 @@ export default function PrivacyConsent() {
         {isWeb ? (
           <>
             <T variant="body" style={{ fontWeight: '700' }}>No location tracking on the website</T>
-            <T variant="small">The website does not ask for or use your location. You record trips by entering them. Automatic trip detection exists only in the EcoMove mobile app.</T>
+            <T variant="small">The website does not ask for or use your location. You record trips by entering them. Automatic trip detection exists only in the Mileleaf mobile app.</T>
           </>
         ) : (
           <>
@@ -45,8 +45,8 @@ export default function PrivacyConsent() {
       <Card>
         <T variant="body" style={{ fontWeight: '700' }}>Who else receives data</T>
         <T variant="small">{isWeb ? '• Without an account: nobody — data stays in this browser on this device (and is not backed up).' : '• On-device mode: nobody — data stays on this phone.'}</T>
-        <T variant="small">• With an account: trips sync to the EcoMove backend (Supabase). AI assistant questions and summarised trip data (no GPS traces or coordinates) are sent to the configured AI provider (Google Gemini by default).</T>
-        <T variant="small">• EcoMove never sells your data. On Gemini's free tier, Google may use assistant questions and answers to improve its products — see the full notice before using the assistant.</T>
+        <T variant="small">• With an account: trips sync to the Mileleaf backend (Supabase). AI assistant questions and summarised trip data (no GPS traces or coordinates) are sent to the configured AI provider (Google Gemini by default).</T>
+        <T variant="small">• Mileleaf never sells your data. On Gemini's free tier, Google may use assistant questions and answers to improve its products — see the full notice before using the assistant.</T>
       </Card>
       <Pressable accessibilityRole="switch" accessibilityState={{ checked: agreed }} onPress={() => setAgreed(!agreed)}>
         <Row>

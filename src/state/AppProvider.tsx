@@ -52,7 +52,7 @@ interface AppContextValue {
   signOut(): Promise<void>;
   deleteAllData(): Promise<void>;
   deleteAccount(): Promise<void>;
-  /** Imports an EcoMove JSON export (e.g. from the mobile app). Never overwrites newer local records. */
+  /** Imports a Mileleaf JSON export (e.g. from the mobile app). Never overwrites newer local records. */
   importData(text: string): Promise<ImportSummary>;
 }
 

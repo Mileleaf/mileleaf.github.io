@@ -32,7 +32,7 @@ export async function requestBackgroundPermission(): Promise<boolean> {
 }
 
 export async function startTracking(): Promise<{ mode: 'background' | 'foreground' | 'none'; reason?: string }> {
-  return { mode: 'none', reason: 'Automatic trip detection is only available in the EcoMove mobile app. Add trips manually here.' };
+  return { mode: 'none', reason: 'Automatic trip detection is only available in the Mileleaf mobile app. Add trips manually here.' };
 }
 
 export async function stopTracking(_opts: { pause: boolean }): Promise<void> {}

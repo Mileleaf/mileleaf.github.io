@@ -66,7 +66,7 @@ export default function MethodologyScreen() {
   return (
     <Screen>
       <Card>
-        <T variant="title">How EcoMove estimates emissions</T>
+        <T variant="title">How Mileleaf estimates emissions</T>
         <T variant="small" selectable>emissions (kg CO₂e) = distance (km) × factor (kg CO₂e per passenger-km)</T>
         <T variant="small" selectable>For cars and motorcycles: distance × factor (kg CO₂e per vehicle-km) ÷ people in the vehicle</T>
         <T variant="small">

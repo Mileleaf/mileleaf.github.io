@@ -16,5 +16,5 @@ export async function shareExport(format: 'json' | 'csv', data: { trips: Trip[];
   if (!(await Sharing.isAvailableAsync())) throw new Error('Sharing is not available on this device.');
   // The file stays in the OS-managed cache (the receiving app may read it after this resolves);
   // it is replaced on the next export of the same day.
-  await Sharing.shareAsync(file.uri, { mimeType: format === 'json' ? 'application/json' : 'text/csv', dialogTitle: 'Export EcoMove data' });
+  await Sharing.shareAsync(file.uri, { mimeType: format === 'json' ? 'application/json' : 'text/csv', dialogTitle: 'Export Mileleaf data' });
 }

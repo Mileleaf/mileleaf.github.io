@@ -1,5 +1,5 @@
 /**
- * Shared domain types for EcoMove AI.
+ * Shared domain types for Mileleaf.
  *
  * This directory (`supabase/functions/_shared/core`) is the single source of truth for
  * domain logic. It is imported by the mobile app (via the `@core/*` alias), by the

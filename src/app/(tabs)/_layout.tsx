@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Tabs } from 'expo-router';
 import { useWindowDimensions } from 'react-native';
 import { useApp } from '@/state/AppProvider';
+import { Logo } from '@/ui/Logo';
 import { usePalette } from '@/ui/theme';
 
 /** At this width (tablet landscape / desktop browser) the bottom tab bar becomes a side rail. */
@@ -16,11 +17,12 @@ export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: c.primary,
-        tabBarInactiveTintColor: c.textMuted,
+        tabBarActiveTintColor: c.navActive,
+        tabBarInactiveTintColor: c.navText,
+        tabBarActiveBackgroundColor: wide ? 'rgba(146,186,60,0.14)' : undefined,
         tabBarStyle: wide
-          ? { backgroundColor: c.surface, borderRightColor: c.border, minWidth: 200 }
-          : { backgroundColor: c.surface, borderTopColor: c.border },
+          ? { backgroundColor: c.nav, borderRightColor: c.nav, minWidth: 200 }
+          : { backgroundColor: c.nav, borderTopColor: c.nav },
         tabBarPosition: wide ? 'left' : 'bottom',
         tabBarVariant: wide ? 'material' : 'uikit',
         tabBarLabelPosition: wide ? 'beside-icon' : undefined,
@@ -29,7 +31,7 @@ export default function TabLayout() {
         headerShadowVisible: false,
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Home', tabBarIcon: ({ color, size }) => <Ionicons name="leaf" color={color} size={size} /> }} />
+      <Tabs.Screen name="index" options={{ title: 'Home', headerTitle: () => <Logo height={30} />, tabBarIcon: ({ color, size }) => <Ionicons name="leaf" color={color} size={size} /> }} />
       <Tabs.Screen
         name="trips"
         options={{

@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
 import { Platform, View } from 'react-native';
 import { Button, Card, Row, Screen, T, type IconName } from '@/ui/components';
+import { Logo } from '@/ui/Logo';
 import { spacing, usePalette } from '@/ui/theme';
 
 const POINTS: { icon: IconName; title: string; body: string }[] = [
@@ -19,8 +20,7 @@ export default function Welcome() {
   return (
     <Screen edges={['top', 'bottom']}>
       <View style={{ alignItems: 'center', gap: spacing.sm, marginTop: spacing.xl }}>
-        <Ionicons name="leaf" size={56} color={c.primary} />
-        <T variant="h1">EcoMove AI</T>
+        <Logo height={72} />
         <T muted style={{ textAlign: 'center' }}>Understand and reduce the carbon footprint of your everyday travel — without guilt trips.</T>
       </View>
       {POINTS.map((p) => (

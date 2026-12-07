@@ -98,7 +98,7 @@ export default function AuthScreen() {
         />
         <T variant="small" muted>
           {Platform.OS === 'web'
-            ? 'Your session is kept in this browser until you sign out. On a shared computer, sign out when you are done. Passwords are handled by Supabase Auth and never stored by EcoMove.'
+            ? 'Your session is kept in this browser until you sign out. On a shared computer, sign out when you are done. Passwords are handled by Supabase Auth and never stored by Mileleaf.'
             : 'Your session is stored in the device keychain/keystore. Passwords are handled by Supabase Auth and never stored by the app.'}
         </T>
       </Screen>

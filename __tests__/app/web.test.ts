@@ -46,9 +46,9 @@ describe('data import (mobile → web migration)', () => {
     expect(parsed.problems.join(' ')).toMatch(/unknown transport mode/);
   });
 
-  it('refuses files that are not EcoMove exports', () => {
+  it('refuses files that are not Mileleaf exports', () => {
     expect(() => parseImport('not json')).toThrow(/valid JSON/);
-    expect(() => parseImport(JSON.stringify({ trips: [] }))).toThrow(/Not an EcoMove export/);
+    expect(() => parseImport(JSON.stringify({ trips: [] }))).toThrow(/Not a Mileleaf export/);
   });
 
   it('validates time order and duration', () => {
@@ -111,7 +111,7 @@ describe('PWA configuration', () => {
   const manifest = JSON.parse(readFileSync(join(root, 'public', 'manifest.webmanifest'), 'utf8'));
 
   it('has a valid, installable web app manifest', () => {
-    expect(manifest.name).toBe('EcoMove AI');
+    expect(manifest.name).toBe('Mileleaf');
     expect(manifest.short_name).toBeTruthy();
     expect(manifest.start_url).toBe('/');
     expect(manifest.display).toBe('standalone');

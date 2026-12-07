@@ -1,4 +1,6 @@
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider, useRouter, useSegments } from 'expo-router';
+import { Poppins_700Bold } from '@expo-google-fonts/poppins/700Bold';
+import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef } from 'react';
@@ -14,6 +16,8 @@ import { spacing, usePalette } from '@/ui/theme';
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
 export default function RootLayout() {
+  // Poppins Bold is only used for the Mileleaf wordmark; text falls back to the system font until it loads.
+  useFonts({ Poppins_700Bold });
   return (
     <SafeAreaProvider>
       <AppProvider>
@@ -68,7 +72,7 @@ function Navigator() {
       <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
       {pwa.updateReady ? (
         <View style={{ padding: spacing.sm, backgroundColor: c.bg }}>
-          <Banner tone="info" icon="refresh" title="A new version of EcoMove is available" action={<Button title="Reload to update" variant="ghost" onPress={applyUpdate} />} />
+          <Banner tone="info" icon="refresh" title="A new version of Mileleaf is available" action={<Button title="Reload to update" variant="ghost" onPress={applyUpdate} />} />
         </View>
       ) : null}
       <Stack screenOptions={{ headerBackTitle: 'Back', headerTintColor: c.primary, headerTitleStyle: { color: c.text } }}>

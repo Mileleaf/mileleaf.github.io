@@ -1,6 +1,6 @@
-# Building and installing EcoMove AI on Android and iOS
+# Building and installing Mileleaf on Android and iOS
 
-EcoMove AI uses native modules (background location, TaskManager, SQLite, SecureStore). **Expo Go can run most screens, but background trip detection requires a development or release build.** The recommended path is **EAS Build** (cloud builds, no local Android Studio or Xcode needed).
+Mileleaf uses native modules (background location, TaskManager, SQLite, SecureStore). **Expo Go can run most screens, but background trip detection requires a development or release build.** The recommended path is **EAS Build** (cloud builds, no local Android Studio or Xcode needed).
 
 | Identifier | Value (change before publishing) |
 |---|---|
@@ -152,8 +152,8 @@ The project was developed on Windows 11 without a JDK, Android SDK, macOS/Xcode 
 |---|---|
 | "Background tracking needs a development or release build" | You are in Expo Go. Install the development build (1a/2a). |
 | Android: background option never appears | Android 11+ opens system settings; choose **Allow all the time**. Check that the build includes `ACCESS_BACKGROUND_LOCATION` (it is in `app.json`). |
-| Android: trips missing after a while | Disable battery optimisation for EcoMove (Settings → Apps → EcoMove → Battery → Unrestricted). Some manufacturers (Xiaomi, Huawei, Oppo, Samsung) kill background apps aggressively; see dontkillmyapp.com. |
-| iOS: no trips after closing the app | Force-quitting from the app switcher stops background delivery until the app is reopened. Check Settings → EcoMove → Location → **Always**, and Precise Location ON. |
+| Android: trips missing after a while | Disable battery optimisation for Mileleaf (Settings → Apps → Mileleaf → Battery → Unrestricted). Some manufacturers (Xiaomi, Huawei, Oppo, Samsung) kill background apps aggressively; see dontkillmyapp.com. |
+| iOS: no trips after closing the app | Force-quitting from the app switcher stops background delivery until the app is reopened. Check Settings → Mileleaf → Location → **Always**, and Precise Location ON. |
 | iOS: "Always" option missing | iOS first grants "While Using". Tap "Allow background detection" in the app; iOS may show the upgrade prompt later. |
 | Few points underground (MRT) | Expected: GPS is unavailable underground. Trips may be split or need distance correction; edit the trip. |
 | "Accounts are not configured" | `EXPO_PUBLIC_SUPABASE_URL` / `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` were not set for that build environment. |

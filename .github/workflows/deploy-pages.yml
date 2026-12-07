@@ -1,4 +1,4 @@
-# Builds the EcoMove PWA and publishes it to GitHub Pages on every push to main.
+# Builds the Mileleaf PWA and publishes it to GitHub Pages on every push to main.
 # Repository variables (Settings → Secrets and variables → Actions → Variables) — PUBLIC values only:
 #   EXPO_PUBLIC_SUPABASE_URL, EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY
 # Never add GEMINI_API_KEY or other server secrets here; they live in Supabase Edge Function secrets.

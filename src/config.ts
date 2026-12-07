@@ -17,4 +17,4 @@ export const isCloudConfigured = /^https:\/\//.test(SUPABASE_URL) && SUPABASE_PU
 export const BASE_PATH = (process.env.EXPO_PUBLIC_BASE_URL ?? '').replace(/\/+$/, '');
 
 export const PRIVACY_NOTICE_VERSION = '2026-10-11';
-export const APP_NAME = 'EcoMove AI';
+export const APP_NAME = 'Mileleaf';

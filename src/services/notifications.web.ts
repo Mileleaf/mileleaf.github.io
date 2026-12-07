@@ -1,7 +1,7 @@
 /**
  * Web build of the optional notifications. Browsers cannot schedule a notification for a time when the
  * page is closed without a Web Push server (VAPID keys + a scheduled sender), which this free-tier setup
- * does not include. Instead, reminders that have become due are shown the next time EcoMove is opened
+ * does not include. Instead, reminders that have become due are shown the next time Mileleaf is opened
  * (and as in-app summaries on the Home/Insights screens). Text is generic and never contains places.
  */
 import { BASE_PATH } from '@/config';
@@ -14,7 +14,7 @@ function api(): typeof Notification | null {
 
 export const notificationsSupported = api() !== null;
 export const notificationsNote =
-  'In the browser, reminders appear when you next open EcoMove after they are due (browsers cannot schedule them while the site is closed). Installed PWAs on iOS need iOS 16.4 or later.';
+  'In the browser, reminders appear when you next open Mileleaf after they are due (browsers cannot schedule them while the site is closed). Installed PWAs on iOS need iOS 16.4 or later.';
 
 export async function ensureNotificationPermission(): Promise<boolean> {
   const N = api();
@@ -38,11 +38,11 @@ async function show(title: string, body: string): Promise<void> {
 export async function applyNotificationSchedule(_prefs: AppSettings['notifications']): Promise<void> {}
 
 export async function notifyGoalProgress(title: string): Promise<void> {
-  await show(title, 'Open EcoMove AI to see your goal progress.');
+  await show(title, 'Open Mileleaf to see your goal progress.');
 }
 
 const TEXT: Record<ReminderKind, [string, string]> = {
-  dailySummary: ['Your daily mobility summary is ready', "Open EcoMove AI to review today's trips."],
+  dailySummary: ['Your daily mobility summary is ready', "Open Mileleaf to review today's trips."],
   weeklyInsight: ['A weekly mobility insight is available', 'See how this week compares with last week.'],
   monthlyReport: ['Your monthly mobility report is available', "Review last month's footprint and trends."],
 };

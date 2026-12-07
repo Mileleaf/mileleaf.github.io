@@ -76,7 +76,7 @@ const BACKGROUND_OPTIONS: Location.LocationTaskOptions = {
   showsBackgroundLocationIndicator: true,
   foregroundService: {
     // Deliberately generic: notification text never contains locations.
-    notificationTitle: 'EcoMove AI trip detection is on',
+    notificationTitle: 'Mileleaf trip detection is on',
     notificationBody: 'Tap to open the app, pause or stop tracking.',
     notificationColor: '#1F7A4D',
     killServiceOnDestroy: false,
@@ -159,11 +159,11 @@ export const PLATFORM_NOTES: string[] =
         'iOS asks first for "While Using the App"; "Always" can be granted later and iOS may ask you to confirm it again after a few days.',
         'If you force-quit the app from the app switcher, iOS stops delivering background locations until you open the app again.',
         'Low Power Mode and poor GPS signal (e.g. underground MRT) reduce the number of location updates.',
-        'A blue location indicator shows whenever EcoMove is using location in the background.',
+        'A blue location indicator shows whenever Mileleaf is using location in the background.',
       ]
     : [
         'Android shows a persistent notification while trip detection runs; that is how Android keeps location access transparent.',
         'On Android 11+, "Allow all the time" must be chosen on the system settings page that opens.',
-        'Some manufacturers (e.g. aggressive battery savers) stop background apps. Exclude EcoMove from battery optimisation if trips are missed.',
+        'Some manufacturers (e.g. aggressive battery savers) stop background apps. Exclude Mileleaf from battery optimisation if trips are missed.',
         'Swiping the app away may stop tracking on some devices; reopen the app to resume.',
       ];

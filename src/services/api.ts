@@ -1,5 +1,5 @@
 /**
- * Calls to EcoMove Edge Functions. All require a signed-in user; the server holds the LLM and Maps keys.
+ * Calls to Mileleaf Edge Functions. All require a signed-in user; the server holds the LLM and Maps keys.
  */
 import { supabase } from './supabase';
 

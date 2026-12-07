@@ -47,7 +47,7 @@ export default function DataScreen() {
 
       {fileImportSupported ? (
         <Card>
-          <T variant="title">Import from the EcoMove app</T>
+          <T variant="title">Import from the Mileleaf app</T>
           <T variant="small" muted>
             Moving from the mobile app's on-device mode? Export as JSON on your phone, then import the file here. Trips keep their original emission factor and methodology version. Records that already exist and are newer here are not overwritten.
             {cloudActive ? ' Imported trips are then uploaded to your account.' : ''}
@@ -95,7 +95,7 @@ export default function DataScreen() {
         <T variant="title">{cloudActive ? 'Delete my account' : 'Reset the app'}</T>
         <T variant="small">
           {cloudActive
-            ? `Permanently deletes your EcoMove account and all associated data on the server (trips, goals, preferences, assistant metadata) and in ${where}.`
+            ? `Permanently deletes your Mileleaf account and all associated data on the server (trips, goals, preferences, assistant metadata) and in ${where}.`
             : `Deletes all trips, goals, preferences and settings from ${where} and returns to the welcome screen.`}
         </T>
         <Button

@@ -13,7 +13,7 @@ export default function AccountChoice() {
 
   return (
     <Screen edges={['top', 'bottom']}>
-      <T variant="h2">How would you like to use EcoMove?</T>
+      <T variant="h2">How would you like to use Mileleaf?</T>
       <Card>
         <T variant="title">{isWeb ? 'In this browser only' : 'On this device only'}</T>
         <T variant="small" muted>

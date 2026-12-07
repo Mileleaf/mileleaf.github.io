@@ -31,10 +31,10 @@ function WebTrackingNotice() {
         <T variant="label">STATUS</T>
         <T variant="title">Not available on the web</T>
         <T variant="small">
-          Automatic trip detection needs to receive your location while the app is closed or in the background. Browsers — including installed web apps — cannot do that reliably, so the EcoMove website does not track your location at all.
+          Automatic trip detection needs to receive your location while the app is closed or in the background. Browsers — including installed web apps — cannot do that reliably, so the Mileleaf website does not track your location at all.
         </T>
         <T variant="small">• Add trips manually with "Add a trip": choose the mode, enter the distance and time, and review the emissions before saving.</T>
-        <T variant="small">• If you used automatic detection in the EcoMove mobile app, export your data there as JSON and import it under Profile → Import, export & delete.</T>
+        <T variant="small">• If you used automatic detection in the Mileleaf mobile app, export your data there as JSON and import it under Profile → Import, export & delete.</T>
         <T variant="small">• The website never asks for location permission.</T>
       </Card>
       <Button title="Add a trip" icon="add-circle" onPress={() => router.push('/trip/new')} />
@@ -116,13 +116,13 @@ function NativeTrackingScreen() {
       ) : null}
 
       <Card>
-        <T variant="title">Why EcoMove asks for location</T>
+        <T variant="title">Why Mileleaf asks for location</T>
         <T variant="small">
           To detect a journey automatically, the app needs to notice when you start moving and when you arrive. It measures distance and speed on your phone to suggest a transport mode, then saves only the trip summary.
         </T>
-        <T variant="small">• While using the app: trips are detected only while EcoMove is open.</T>
+        <T variant="small">• While using the app: trips are detected only while Mileleaf is open.</T>
         <T variant="small">• Always / all the time (optional): trips are also detected when the app is closed. This is what makes automatic tracking useful, but it is entirely your choice.</T>
-        <T variant="small">• EcoMove never sells location data, never sends GPS traces to the AI assistant, and you can delete trips at any time.</T>
+        <T variant="small">• Mileleaf never sells location data, never sends GPS traces to the AI assistant, and you can delete trips at any time.</T>
       </Card>
 
       <Card>

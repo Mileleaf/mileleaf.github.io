@@ -25,7 +25,7 @@ Use this before sharing the website (or a native build) with people outside the 
 - [ ] Google Maps key restricted to the Routes API; budget alerts configured
 - [ ] Supabase Auth: Site URL + redirect URLs for the site, email confirmation on, password policy reviewed, leaked-password protection enabled if available; custom SMTP if more than a few sign-ups per hour are expected
 - [ ] Supabase advisors (Security / Performance) report no RLS warnings
-- [ ] Free-tier project pausing understood (resume after inactivity) or a paid plan chosen
+- [ ] Free-tier project pausing understood (resume after inactivity) or a paid plan chosen; the `Keep Supabase awake` workflow (`.github/workflows/keep-supabase-awake.yml`) runs a read-only query twice a week to prevent it. If sign-in fails with a network error, check the dashboard for a paused project and click **Restore project** (data and accounts are kept)
 
 ## Privacy, security and compliance
 - [ ] Privacy notice reviewed by someone qualified in Taiwan PDPA (and GDPR if EU users); compliance claims made only after that review
@@ -40,7 +40,7 @@ Use this before sharing the website (or a native build) with people outside the 
 - [ ] [METHODOLOGY.md](METHODOLOGY.md) and the in-app methodology screen match the shipped dataset
 
 ## Native store submission (only if publishing the native app)
-- [ ] Final `ios.bundleIdentifier` and `android.package`; native app icon replaced (still the Expo template; the PWA uses the EcoMove leaf icons in `public/icons`)
+- [ ] Final `ios.bundleIdentifier` and `android.package`; native app icon replaced (still the Expo template; the PWA uses the Mileleaf leaf icons in `public/icons`)
 - [ ] **Google Play:** Data safety form, location permissions declaration with video of the in-app disclosure, foreground-service declaration
 - [ ] **Apple:** App Privacy label, location usage strings, review notes explaining background location
 - [ ] Internal testing (Play internal track / TestFlight) completed before production

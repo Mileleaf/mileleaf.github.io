@@ -36,7 +36,7 @@ export default function PreferencesScreen() {
       return;
     }
     if (value && !(await ensureNotificationPermission())) {
-      setNotifError(`Notifications are not allowed for EcoMove in ${Platform.OS === 'web' ? 'your browser settings' : 'system settings'}. Everything else keeps working.`);
+      setNotifError(`Notifications are not allowed for Mileleaf in ${Platform.OS === 'web' ? 'your browser settings' : 'system settings'}. Everything else keeps working.`);
       return;
     }
     await updateSettings({ notifications: { ...settings.notifications, [key]: value } });

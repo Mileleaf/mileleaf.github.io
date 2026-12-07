@@ -80,12 +80,12 @@ describe('onboarding', () => {
     await waitFor(() => expect(screen.getByRole('button', { name: 'Continue' }).props.accessibilityState.disabled).toBe(false));
     fireEvent.press(screen.getByRole('button', { name: 'Continue' }));
 
-    expect(await screen.findByText('How would you like to use EcoMove?')).toBeTruthy();
+    expect(await screen.findByText('How would you like to use Mileleaf?')).toBeTruthy();
     // No backend configured in tests: account option is disabled and explained.
     expect(screen.getByText('Accounts are not configured in this build')).toBeTruthy();
     fireEvent.press(screen.getByText('Use on this device'));
 
-    expect(await screen.findByText('Why EcoMove asks for location')).toBeTruthy();
+    expect(await screen.findByText('Why Mileleaf asks for location')).toBeTruthy();
     const s = await repo.getSettings();
     expect(s).toMatchObject({ onboardingComplete: true, accountMode: 'local', trackingEnabled: false });
   });

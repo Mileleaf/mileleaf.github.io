@@ -51,13 +51,13 @@ export default function ProfileScreen() {
 
       {isWeb && !pwa.installed ? (
         <Card>
-          <T variant="title">Install EcoMove</T>
+          <T variant="title">Install Mileleaf</T>
           <T variant="small" muted>
             {pwa.canInstall
-              ? 'Add EcoMove to your home screen or desktop to open it like an app and use it offline.'
+              ? 'Add Mileleaf to your home screen or desktop to open it like an app and use it offline.'
               : isIos()
-                ? 'In Safari, tap Share and then "Add to Home Screen" to install EcoMove.'
-                : "Use your browser's menu (\"Install app\" or \"Add to Home screen\") to install EcoMove, if your browser supports it."}
+                ? 'In Safari, tap Share and then "Add to Home Screen" to install Mileleaf.'
+                : "Use your browser's menu (\"Install app\" or \"Add to Home screen\") to install Mileleaf, if your browser supports it."}
             {' '}An installed web app still cannot track trips in the background — you add trips yourself.
           </T>
           {pwa.canInstall ? <Button title="Install app" icon="download" variant="secondary" onPress={() => void promptInstall()} /> : null}
@@ -101,7 +101,7 @@ export default function ProfileScreen() {
         />
       ) : null}
       {signOutError ? <Banner tone="warning" icon="cloud-offline" title="Not signed out" body={signOutError} /> : null}
-      <T variant="small" muted style={{ textAlign: 'center' }}>EcoMove AI 0.2.0{isWeb ? ' (web)' : ''} · Estimates are for personal awareness, not certified carbon accounting.</T>
+      <T variant="small" muted style={{ textAlign: 'center' }}>Mileleaf 0.2.0{isWeb ? ' (web)' : ''} · Estimates are for personal awareness, not certified carbon accounting.</T>
     </Screen>
   );
 }

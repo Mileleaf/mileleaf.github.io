@@ -1,8 +1,8 @@
-# EcoMove AI — Emission Methodology, Data Provenance and Limitations
+# Mileleaf — Emission Methodology, Data Provenance and Limitations
 
 *Methodology version: factor sets `ecomove-tw-hybrid` v2026.10-1 and `desnz-2025-uk` v2025.1 · calculation engine `calc-1.0.0` · sources checked 2026-10-10.*
 
-This document explains exactly how EcoMove AI turns a recorded trip into a CO₂e estimate, where every emission factor comes from, and what the numbers can and cannot tell you. The same information is shown to users in the app (**Profile → Methodology & sources** and on every trip's detail screen).
+This document explains exactly how Mileleaf turns a recorded trip into a CO₂e estimate, where every emission factor comes from, and what the numbers can and cannot tell you. The same information is shown to users in the app (**Profile → Methodology & sources** and on every trip's detail screen).
 
 > **Design principle.** Transparent and reproducible calculations take priority over apparent precision. A mode without a verifiable factor is reported as **unavailable**, never guessed. The AI assistant never calculates emissions; it calls the deterministic engine described here.
 

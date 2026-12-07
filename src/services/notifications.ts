@@ -68,7 +68,7 @@ export async function applyNotificationSchedule(prefs: AppSettings['notification
 
   if (prefs.dailySummary) {
     await N.scheduleNotificationAsync({
-      content: { title: 'Your daily mobility summary is ready', body: 'Open EcoMove AI to review today\'s trips.' },
+      content: { title: 'Your daily mobility summary is ready', body: 'Open Mileleaf to review today\'s trips.' },
       trigger: { type: N.SchedulableTriggerInputTypes.DAILY, hour: 21, minute: 0, ...channel },
     });
   }
@@ -97,5 +97,5 @@ export async function notifyGoalProgress(title: string): Promise<void> {
   const N = load();
   if (!N || !(await N.getPermissionsAsync()).granted) return;
   await ensureChannel(N);
-  await N.scheduleNotificationAsync({ content: { title, body: 'Open EcoMove AI to see your goal progress.' }, trigger: null });
+  await N.scheduleNotificationAsync({ content: { title, body: 'Open Mileleaf to see your goal progress.' }, trigger: null });
 }
