@@ -6,7 +6,7 @@
  *    depends on colour. Doubles as the table view (kg, share, trips, km).
  */
 import React, { useState } from 'react';
-import { Pressable, View, useWindowDimensions } from 'react-native';
+import { Pressable, View } from 'react-native';
 import Svg, { Line, Path } from 'react-native-svg';
 import { formatKg, formatKm } from '@core/calc.ts';
 import type { ModeStats } from '@core/analytics.ts';
@@ -28,20 +28,27 @@ function roundedTopBar(x: number, y: number, w: number, h: number, r: number): s
 
 export function BarChart({ data, height = 140, formatValue = formatKg, emptyLabel = 'No data' }: { data: BarDatum[]; height?: number; formatValue?: (v: number) => string; emptyLabel?: string }) {
   const c = usePalette();
-  const { width: screenW } = useWindowDimensions();
-  const width = Math.max(200, screenW - spacing.lg * 2 - spacing.lg * 2);
+  // Size to the card the chart sits in (not the window), so it never overflows next to the side rail
+  // or inside the page's maximum width. Bars are drawn once the first layout pass reports the width.
+  const [measured, setMeasured] = useState(0);
+  const width = Math.floor(measured);
   const [selected, setSelected] = useState<number | null>(null);
   const max = Math.max(...data.map((d) => d.value), 0);
   const n = data.length;
   const gap = 2;
-  const barW = n ? Math.max(2, (width - gap * (n - 1)) / n) : 0;
+  const barW = n && width > 0 ? Math.max(1, (width - gap * (n - 1)) / n) : 0;
   const total = data.reduce((a, d) => a + d.value, 0);
   const peak = data.reduce<BarDatum | null>((a, d) => (!a || d.value > a.value ? d : a), null);
   const labelEvery = n > 16 ? Math.ceil(n / 8) : 1;
   const summary = max > 0 ? `Bar chart, ${n} bars, total ${formatValue(total)}, highest ${peak?.label} at ${formatValue(peak?.value ?? 0)}.` : emptyLabel;
 
   return (
-    <View accessible accessibilityLabel={summary} style={{ gap: 4 }}>
+    <View
+      accessible
+      accessibilityLabel={summary}
+      onLayout={(e) => setMeasured(e.nativeEvent.layout.width)}
+      style={{ gap: 4, width: '100%', overflow: 'hidden' }}
+    >
       <View style={{ height: 20 }}>
         {selected != null && data[selected] ? (
           <T variant="small" style={{ fontWeight: '600' }}>{`${data[selected].label}: ${formatValue(data[selected].value)}`}</T>
@@ -49,8 +56,8 @@ export function BarChart({ data, height = 140, formatValue = formatKg, emptyLabe
           <T variant="small" muted>{max > 0 ? 'Tap a bar for its value' : emptyLabel}</T>
         )}
       </View>
-      <View style={{ width, height }}>
-        <Svg width={width} height={height}>
+      <View style={{ width: '100%', height }}>
+        {width > 0 ? <Svg width={width} height={height}>
           <Line x1={0} y1={height - 0.5} x2={width} y2={height - 0.5} stroke={c.border} strokeWidth={1} />
           {data.map((d, i) => {
             const h = max > 0 ? (d.value / max) * (height - 4) : 0;
@@ -64,9 +71,9 @@ export function BarChart({ data, height = 140, formatValue = formatKg, emptyLabe
               />
             );
           })}
-        </Svg>
+        </Svg> : null}
         {/* Hit targets larger than the marks (full column height). */}
-        <View style={{ position: 'absolute', left: 0, top: 0, width, height, flexDirection: 'row' }}>
+        <View style={{ position: 'absolute', left: 0, top: 0, width: '100%', height, flexDirection: 'row' }}>
           {data.map((d, i) => (
             <Pressable
               key={d.key}
@@ -78,14 +85,19 @@ export function BarChart({ data, height = 140, formatValue = formatKg, emptyLabe
           ))}
         </View>
       </View>
-      <View style={{ flexDirection: 'row', width }}>
-        {data.map((d, i) => (
-          <View key={d.key} style={{ width: barW + (i < n - 1 ? gap : 0), alignItems: 'center', overflow: 'visible' }}>
-            {i % labelEvery === 0 ? (
-              <T variant="small" muted numberOfLines={1} style={{ fontSize: 10, width: Math.max(barW * labelEvery, 24), textAlign: 'center' }}>{d.label}</T>
-            ) : null}
-          </View>
-        ))}
+      {/* Axis labels are centred under their bar and clamped to the chart edges so none is cut off. */}
+      <View style={{ width: '100%', height: 16 }}>
+        {data.map((d, i) => {
+          if (i % labelEvery !== 0 || width <= 0) return null;
+          const labelW = Math.min(width, Math.max(barW * labelEvery, 28));
+          const centre = i * (barW + gap) + barW / 2;
+          const left = Math.max(0, Math.min(width - labelW, centre - labelW / 2));
+          return (
+            <T key={d.key} variant="small" muted numberOfLines={1} style={{ position: 'absolute', left, width: labelW, fontSize: 10, textAlign: 'center' }}>
+              {d.label}
+            </T>
+          );
+        })}
       </View>
     </View>
   );
