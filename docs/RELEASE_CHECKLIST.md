@@ -25,7 +25,7 @@ Use this before sharing the website (or a native build) with people outside the 
 - [ ] Google Maps key restricted to the Routes API; budget alerts configured
 - [ ] Supabase Auth: Site URL + redirect URLs for the site, email confirmation on, password policy reviewed, leaked-password protection enabled if available; custom SMTP if more than a few sign-ups per hour are expected
 - [ ] Supabase advisors (Security / Performance) report no RLS warnings
-- [ ] Free-tier project pausing understood (resume after inactivity) or a paid plan chosen; the `Keep Supabase awake` workflow (`.github/workflows/keep-supabase-awake.yml`) runs a read-only query twice a week to prevent it. If sign-in fails with a network error, check the dashboard for a paused project and click **Restore project** (data and accounts are kept)
+- [ ] Free-tier project pausing understood (resume after inactivity) or a paid plan chosen; the `Keep Supabase awake` workflow (`.github/workflows/keep-supabase-awake.yml`) runs a small batch of read-only queries every day to make it less likely. If sign-in fails with a network error, check the dashboard for a paused project and click **Restore project** (data and accounts are kept)
 
 ## Privacy, security and compliance
 - [ ] Privacy notice reviewed by someone qualified in Taiwan PDPA (and GDPR if EU users); compliance claims made only after that review

@@ -1,12 +1,14 @@
-# Free-tier Supabase projects are paused after about a week without activity, which takes sign-in,
-# sync and the assistant offline until someone clicks "Restore project". This job runs one small
-# read-only query (the public emission-factor sets) twice a week so the project stays active.
+# Free-tier Supabase projects are paused after about a week of low activity, which takes sign-in,
+# sync and the assistant offline until someone clicks "Restore project". One query twice a week was
+# not enough (Supabase still sent an inactivity warning in December 2026), so this job runs a small
+# batch of read-only queries on the public emission-factor tables every day.
+# Supabase does not publish an exact activity threshold, so this lowers the risk but cannot rule it out.
 # It uses the same PUBLIC repository variables as deploy-pages.yml; no secrets are needed.
 name: Keep Supabase awake
 
 on:
   schedule:
-    - cron: '17 3 * * 1,4' # Mondays and Thursdays, 03:17 UTC
+    - cron: '17 3 * * *' # Every day, 03:17 UTC
   workflow_dispatch:
 
 permissions: {}
@@ -14,8 +16,9 @@ permissions: {}
 jobs:
   ping:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Query a public table
+      - name: Query the public tables
         env:
           SUPABASE_URL: ${{ vars.EXPO_PUBLIC_SUPABASE_URL }}
           SUPABASE_KEY: ${{ vars.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
@@ -24,11 +27,16 @@ jobs:
             echo "::error::EXPO_PUBLIC_SUPABASE_URL / EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY repository variables are not set"
             exit 1
           fi
-          status=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 \
-            -H "apikey: $SUPABASE_KEY" \
-            "$SUPABASE_URL/rest/v1/emission_factor_sets?select=id&limit=1")
-          echo "Supabase responded with HTTP $status"
-          if [ "$status" != "200" ]; then
-            echo "::error::Supabase did not answer normally (HTTP $status). The project may be paused: restore it in the Supabase dashboard."
-            exit 1
-          fi
+          for round in 1 2 3 4 5; do
+            for table in emission_factor_sets emission_factors; do
+              status=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 --retry 2 \
+                -H "apikey: $SUPABASE_KEY" \
+                "$SUPABASE_URL/rest/v1/$table?select=*&limit=50") || true
+              echo "Round $round, $table: HTTP $status"
+              if [ "$status" != "200" ]; then
+                echo "::error::Supabase did not answer normally (HTTP $status). The project may be paused: restore it in the Supabase dashboard."
+                exit 1
+              fi
+            done
+            sleep 5
+          done
